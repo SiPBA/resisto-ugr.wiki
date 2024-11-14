@@ -32,6 +32,9 @@ Link: https://osf.io/rpt27/
 
 ## Simulation Results and Improvements of the New Version:
 
+### CT50877_CATR1:
+
+
 
 
 ## References:
