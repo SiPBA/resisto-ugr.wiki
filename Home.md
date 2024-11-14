@@ -9,22 +9,33 @@ This repository contains all the code for the thermal anomaly detection system o
 Below are some features of the prediction and alarm detection system.
 
 ### Predictive Model:
-* Autoregressive and adaptive model. We retrain it frequently (every hour). This does not significantly increase computational load, but it generates much more accurate predictions by incorporating new temperature data into the model. Therefore, our predictions are also for the next hour.
-* In the training phase, we use a function to remove spikes from the training data. If the temperature between one sample and the next exceeds a certain threshold (10º), we replace it with the previous sample’s value.
-A smoothing function with a sliding window is also applied to the training data, with a window size of approximately 2% of the training dataset.
-* It is important to note that all the preprocessing described above is done on the training data to train the models with more generalized signals (duck curve shape) and not with instantaneous point-to-point variations. The actual temperature data recorded by the cameras, which are used to generate alarms, are not modified.
-* If, despite the previous techniques, the training data are not optimal (lack of data due to disconnections or acquisition failures of the cameras) and the model generates an unstable prediction vector (predictions trending toward infinity), we discard them and inform that there are no predictions for the next hour until we retrain. This way, no alarms are generated if the model makes erroneous predictions.
+* **Autoregressive and adaptive model**. We retrain it frequently (every hour). This does not significantly increase computational load, but it generates much more accurate predictions by incorporating new temperature data into the model. Therefore, our predictions are also for the next hour.
+* In the training phase, we use a function to **remove spikes from the training data**. If the temperature between one sample and the next exceeds a certain threshold (10º), we replace it with the previous sample’s value.
+A **smoothing function with a sliding window** is also applied to the training data, with a window size of approximately 2% of the training dataset.
+* It is important to note that **all the preprocessing described above is done on the training data** to train the models with more generalized signals (duck curve shape) and not with instantaneous point-to-point variations. The actual temperature data recorded by the cameras, which are used to generate alarms, are not modified.
+* If, despite the previous techniques, the training data are not optimal (lack of data due to disconnections or acquisition failures of the cameras) and the model generates an unstable prediction vector (predictions trending toward infinity), we discard them and inform that there are no predictions for the next hour until we retrain. This way, **no alarms are generated if the model makes erroneous predictions**.
 
 ### Alarm Generation Model:
 
-* An alarm is sent approximately once per hour for each region and transformer if necessary. When an alarm is sent, it is understood that it should be attended to, and no further alarms are sent until the next hour.
-* A normalized alarm threshold F(t,tp) has been set. If F > 0.9, we trigger an alarm. This is very conservative, but it can be adjusted to modify the system's sensitivity.
+* An alarm is sent approximately **once per hour for each region and transformer if necessary**. When an alarm is sent, it is understood that it should be attended to, and no further alarms are sent until the next hour.
+* A **normalized alarm threshold** F(t,tp) has been set. If F > 0.9, we trigger an alarm. This is very conservative, but it can be adjusted to modify the system's sensitivity:
+
+$$F(t,t_p)=max(0,\frac{t^k-t_p^k}{t^k+t_p^k})$$
+
 * If we don’t have training data, predictions, or if an alarm has already been sent previously, and the current temperature recorded by the camera exceeds 100º, we trigger an alarm as a safety measure (possible fire risk).
 
-### Databases:
+## Databases and materials:
 
-* Synthetic Database from 2022 (+41GB): For more information on how this database was generated, see reference [1] of this document.
+* Synthetic **Database from 2022 (+41GB)**: For more information on how this database was generated, see reference `[1]` of this document.
 Link: https://osf.io/rpt27/
-Simulation Results and Improvements of the New Version:
 
-### References:
+
+## Simulation Results and Improvements of the New Version:
+
+
+
+## References:
+
+[[1]](https://link.springer.com/chapter/10.1007/978-3-031-61137-7_22) López-García, D., Segovia, F., Rodríguez-Rivero, J., Ramírez, J., Pérez, D., Serrano, R., & Górriz, J. M. (2024, May). RESISTO Project: Automatic Detection of Operation Temperature Anomalies for Power Electric Transformers Using Thermal Imaging. In International Work-Conference on the Interplay Between Natural and Artificial Computation (pp. 225-245). Cham: Springer Nature Switzerland.
+
+[[2]](https://link.springer.com/chapter/10.1007/978-3-031-61137-7_23) Rodríguez-Rivero, J., López-García, D., Segovia, F., Ramírez, J., Górriz, J. M., Serrano, R., ... & Prieto, I. (2024, May). RESISTO Project: Safeguarding the Power Grid from Meteorological Phenomena. In International Work-Conference on the Interplay Between Natural and Artificial Computation (pp. 246-261). Cham: Springer Nature Switzerland.
