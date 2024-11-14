@@ -22,6 +22,8 @@ A **smoothing function with a sliding window** is also applied to the training d
 
 $$F(t,t_p)=max(0,\frac{t^k-t_p^k}{t^k+t_p^k})$$
 
+![](https://imgur.com/Er5QINL)
+
 * If we don’t have training data, predictions, or if an alarm has already been sent previously, and the current temperature recorded by the camera exceeds 100º, we trigger an alarm as a safety measure (possible fire risk).
 
 ## Databases and materials:
