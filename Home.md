@@ -1,0 +1,30 @@
+# RESISTO-UGR: 
+
+## Description:
+
+This repository contains all the code for the thermal anomaly detection system of the RESISTO project developed by the SIPBA group at the University of Granada. Additionally, it includes supplementary materials, such as a synthetic database from the year 2022 and the results of the image analysis recorded by the thermal cameras for various transformer stations.
+
+## System Features:
+
+Below are some features of the prediction and alarm detection system.
+
+### Predictive Model:
+* Autoregressive and adaptive model. We retrain it frequently (every hour). This does not significantly increase computational load, but it generates much more accurate predictions by incorporating new temperature data into the model. Therefore, our predictions are also for the next hour.
+* In the training phase, we use a function to remove spikes from the training data. If the temperature between one sample and the next exceeds a certain threshold (10º), we replace it with the previous sample’s value.
+A smoothing function with a sliding window is also applied to the training data, with a window size of approximately 2% of the training dataset.
+* It is important to note that all the preprocessing described above is done on the training data to train the models with more generalized signals (duck curve shape) and not with instantaneous point-to-point variations. The actual temperature data recorded by the cameras, which are used to generate alarms, are not modified.
+* If, despite the previous techniques, the training data are not optimal (lack of data due to disconnections or acquisition failures of the cameras) and the model generates an unstable prediction vector (predictions trending toward infinity), we discard them and inform that there are no predictions for the next hour until we retrain. This way, no alarms are generated if the model makes erroneous predictions.
+
+### Alarm Generation Model:
+
+* An alarm is sent approximately once per hour for each region and transformer if necessary. When an alarm is sent, it is understood that it should be attended to, and no further alarms are sent until the next hour.
+* A normalized alarm threshold F(t,tp) has been set. If F > 0.9, we trigger an alarm. This is very conservative, but it can be adjusted to modify the system's sensitivity.
+* If we don’t have training data, predictions, or if an alarm has already been sent previously, and the current temperature recorded by the camera exceeds 100º, we trigger an alarm as a safety measure (possible fire risk).
+
+### Databases:
+
+* Synthetic Database from 2022 (+41GB): For more information on how this database was generated, see reference [1] of this document.
+Link: https://osf.io/rpt27/
+Simulation Results and Improvements of the New Version:
+
+### References:
