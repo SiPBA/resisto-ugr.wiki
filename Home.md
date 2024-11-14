@@ -48,6 +48,16 @@ This CT presents numerous gaps and missing images. The acquisition frequency var
 
 `V1.0`
 ![](https://imgur.com/PIBGedO.jpeg)
+`V2.0`
+![](https://imgur.com/VUF97YK.jpeg)
+
+### CT50877_CATR1:
+False positive in the 'region_7' region that is resolved with the new version. As can be seen, the predictions are much more accurate due to frequent retraining and improved preprocessing of the training data.
+
+`V1.0`
+![](https://imgur.com/qpkmQg1.jpeg)
+`V2.0`
+![](https://imgur.com/LkUuVR3.jpeg)
 
 ### CT51487_CATR1:
 This CT does not exhibit any malfunction in the previous version, but it can be seen that in the new version, the predictions are much more accurate.
