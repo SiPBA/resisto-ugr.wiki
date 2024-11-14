@@ -35,7 +35,30 @@ Link: https://osf.io/rpt27/
 
 ## Simulation Results and Improvements of the New Version:
 
-### CT50877_CATR1:
+### CT49014_CATR1:
+False positive in the 'in_1' region that is resolved with the new version. As can be seen, the predictions are much more accurate due to frequent retraining and improved preprocessing of the training data.
+
+`V1.0`
+![](https://imgur.com/JWg0cx2.jpeg)
+`V2.0`
+![](https://imgur.com/VHAgZm6.jpeg)
+
+### CT49025_CATR1:
+This CT presents numerous gaps and missing images. The acquisition frequency varies: in some cases, it is 5 minutes, in others 10 minutes, or even 15 or 20 minutes, which caused repetitive alarms due to inaccurate predictions resulting from the inconsistency in the training data. We can see how, despite this phenomenon and the inconsistency of the training data, the issue is resolved with the new version.
+
+`V1.0`
+![](https://imgur.com/PIBGedO.jpeg)
+
+### CT51487_CATR1:
+This CT does not exhibit any malfunction in the previous version, but it can be seen that in the new version, the predictions are much more accurate.
+
+`V1.0`
+![](https://imgur.com/Y2zfqOL.jpeg)
+`V2.0`
+![](https://imgur.com/pRmIWH6.jpeg)
+
+
+
 
 
 
